@@ -20,5 +20,54 @@ const initialFriends = [
 ];
 
 export default function App() {
-  return <h1>hello world!</h1>;
+  return (
+    <div className="app">
+      <div className="sidebar">
+        <FriendsList />
+      </div>
+    </div>
+  );
+}
+
+function FriendsList() {
+  const friends = initialFriends;
+  return (
+    <ul>
+      {friends.map((friend) => (
+        <Friend friend={friend} key={friend.id} />
+      ))}
+    </ul>
+  );
+}
+
+function Friend({ friend }) {
+  return (
+    <li>
+      <img src={friend.image} alt={friend.name} />
+      <div>
+        <div className="name">{friend.name}</div>
+        {/* <div className={friend.balance < 0 ? "red" : "green"}>
+          {friend.balance}
+        </div> */}
+
+        {friend.balance < 0 && (
+          <p className="red">
+            You own {friend.name} {friend.balance}
+          </p>
+        )}
+        {friend.balance > 0 && (
+          <p className="green">
+            {friend.name} owns you {friend.balance}
+          </p>
+        )}
+        {friend.balance === 0 && <p>You and {friend.name} are even</p>}
+      </div>
+
+      <Button name="Select" />
+    </li>
+  );
+}
+
+function Button({ name }) {
+  return <button className="button">{name}</button>;
 }
