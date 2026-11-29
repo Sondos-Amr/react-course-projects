@@ -24,6 +24,8 @@ export default function App() {
     <div className="app">
       <div className="sidebar">
         <FriendsList />
+        <FormAddFriend />
+        <Button>Add frinds</Button>
       </div>
     </div>
   );
@@ -46,9 +48,6 @@ function Friend({ friend }) {
       <img src={friend.image} alt={friend.name} />
       <div>
         <div className="name">{friend.name}</div>
-        {/* <div className={friend.balance < 0 ? "red" : "green"}>
-          {friend.balance}
-        </div> */}
 
         {friend.balance < 0 && (
           <p className="red">
@@ -63,11 +62,28 @@ function Friend({ friend }) {
         {friend.balance === 0 && <p>You and {friend.name} are even</p>}
       </div>
 
-      <Button name="Select" />
+      <Button>Select</Button>
     </li>
   );
 }
 
-function Button({ name }) {
-  return <button className="button">{name}</button>;
+function Button({ children }) {
+  return <button className="button">{children}</button>;
+}
+
+function FormAddFriend() {
+  function handleSubmit(e) {
+    e.prevenDefault();
+  }
+  return (
+    <form className="form-add-friend" onSubmit={(e) => handleSubmit(e)}>
+      <label>👩🏻‍🤝‍👩🏻 Freind name</label>
+      <input type="text" />
+
+      <label>🖼 Image URL</label>
+      <input type="text" />
+
+      <Button>Add</Button>
+    </form>
+  );
 }
