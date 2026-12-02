@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const initialFriends = [
   {
     id: 118836,
@@ -20,12 +22,19 @@ const initialFriends = [
 ];
 
 export default function App() {
+  const [addFrined, setAddFriend] = useState(false);
+  // function handleAddFriend(){
+  //   addFrined ? <Form/> : ""
+  //   if(!addFrined) <Form/>
+  // }
   return (
     <div className="app">
       <div className="sidebar">
         <FriendsList />
-        <FormAddFriend />
-        <Button>Add frinds</Button>
+        {addFrined && <FormAddFriend />}
+        <Button value={addFrined} onClick={() => setAddFriend((prev) => !prev)}>
+          {addFrined ? "Close" : "Add frinds"}
+        </Button>
       </div>
       <FormSplitBill />
     </div>
@@ -68,8 +77,12 @@ function Friend({ friend }) {
   );
 }
 
-function Button({ children }) {
-  return <button className="button">{children}</button>;
+function Button({ children, onClick }) {
+  return (
+    <button className="button" onClick={onClick}>
+      {children}
+    </button>
+  );
 }
 
 function FormAddFriend() {
