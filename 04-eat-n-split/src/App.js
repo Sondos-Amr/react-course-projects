@@ -22,16 +22,24 @@ const initialFriends = [
 ];
 
 export default function App() {
+  const [dataFriends, setDataFriends] = useState(initialFriends);
   const [addFrined, setAddFriend] = useState(false);
-  // function handleAddFriend(){
-  //   addFrined ? <Form/> : ""
-  //   if(!addFrined) <Form/>
-  // }
+
   return (
     <div className="app">
       <div className="sidebar">
-        <FriendsList />
-        {addFrined && <FormAddFriend />}
+        <FriendsList
+          // data={data}
+          dataFriends={dataFriends}
+          setDataFriends={setDataFriends}
+        />
+        {addFrined && (
+          <FormAddFriend
+            dataFriends={dataFriends}
+            setDataFriends={setDataFriends}
+            setAddFriend={setAddFriend}
+          />
+        )}
         <Button value={addFrined} onClick={() => setAddFriend((prev) => !prev)}>
           {addFrined ? "Close" : "Add frinds"}
         </Button>
@@ -41,11 +49,10 @@ export default function App() {
   );
 }
 
-function FriendsList() {
-  const friends = initialFriends;
+function FriendsList({ dataFriends }) {
   return (
     <ul>
-      {friends.map((friend) => (
+      {dataFriends.map((friend) => (
         <Friend friend={friend} key={friend.id} />
       ))}
     </ul>
@@ -85,17 +92,41 @@ function Button({ children, onClick }) {
   );
 }
 
-function FormAddFriend() {
+function FormAddFriend({ dataFriends, setDataFriends, setAddFriend }) {
+  const [name, setNameFriend] = useState("");
+  const [img, setFriendImg] = useState("https://i.pravatar.cc/48?u=499476");
   function handleSubmit(e) {
-    e.prevenDefault();
+    e.preventDefault();
+
+    if (!name || !img) return;
+    const newFriend = {
+      id: crypto.randomUUID,
+      name,
+      img,
+      balance: 0,
+    };
+    setDataFriends([...dataFriends, newFriend]);
+
+    setNameFriend("");
+    setFriendImg("");
+    setAddFriend(false);
   }
+
   return (
     <form className="form-add-friend" onSubmit={(e) => handleSubmit(e)}>
       <label>👩🏻‍🤝‍👩🏻 Freind name</label>
-      <input type="text" />
+      <input
+        type="text"
+        value={name}
+        onChange={(e) => setNameFriend(e.target.value)}
+      />
 
       <label>🖼 Image URL</label>
-      <input type="text" />
+      <input
+        type="text"
+        value={img}
+        onChange={(e) => setFriendImg(e.target.value)}
+      />
 
       <Button>Add</Button>
     </form>
