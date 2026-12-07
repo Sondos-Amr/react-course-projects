@@ -24,7 +24,12 @@ const initialFriends = [
 export default function App() {
   const [dataFriends, setDataFriends] = useState(initialFriends);
   const [addFrined, setAddFriend] = useState(false);
+  const [selected, setSelected] = useState(null);
 
+  function handleSelection(friend) {
+    // setSelected(friend);
+    setSelected((cur) => (cur?.id === friend.id ? null : friend));
+  }
   return (
     <div className="app">
       <div className="sidebar">
@@ -32,6 +37,8 @@ export default function App() {
           // data={data}
           dataFriends={dataFriends}
           setDataFriends={setDataFriends}
+          onSelection={handleSelection}
+          selected={selected}
         />
         {addFrined && (
           <FormAddFriend
@@ -44,22 +51,28 @@ export default function App() {
           {addFrined ? "Close" : "Add frinds"}
         </Button>
       </div>
-      <FormSplitBill />
+      {selected && <FormSplitBill selected={selected} />}
     </div>
   );
 }
 
-function FriendsList({ dataFriends }) {
+function FriendsList({ dataFriends, onSelection, selected }) {
   return (
     <ul>
       {dataFriends.map((friend) => (
-        <Friend friend={friend} key={friend.id} />
+        <Friend
+          friend={friend}
+          key={friend.id}
+          onSelection={onSelection}
+          selected={selected}
+        />
       ))}
     </ul>
   );
 }
 
-function Friend({ friend }) {
+function Friend({ friend, onSelection, selected }) {
+  const isSelected = selected?.id === friend.id;
   return (
     <li>
       <img src={friend.image} alt={friend.name} />
@@ -79,7 +92,9 @@ function Friend({ friend }) {
         {friend.balance === 0 && <p>You and {friend.name} are even</p>}
       </div>
 
-      <Button>Select</Button>
+      <Button onClick={() => onSelection(friend)}>
+        {isSelected ? "Close" : "Select"}
+      </Button>
     </li>
   );
 }
@@ -133,10 +148,10 @@ function FormAddFriend({ dataFriends, setDataFriends, setAddFriend }) {
   );
 }
 
-function FormSplitBill() {
+function FormSplitBill({ selected }) {
   return (
     <form className="form-split-bill">
-      <h2>Split a bill with X</h2>
+      <h2>Split a bill with {selected.name}</h2>
 
       <label>💰 Bill value</label>
       <input type="text" />
@@ -144,13 +159,13 @@ function FormSplitBill() {
       <label>🧍‍♀️ Your ecpense</label>
       <input type="text" />
 
-      <label>👭X's expense</label>
+      <label>👭{selected.name}'s expense</label>
       <input type="text" />
 
       <label>🤑 Who is paying the bill</label>
       <select>
         <option>YOU</option>
-        <option>X</option>
+        <option>{selected.name}</option>
       </select>
       <Button>Split bill</Button>
     </form>
