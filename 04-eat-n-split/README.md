@@ -2,9 +2,11 @@
 
 A React-based expense-splitting application that helps users manage shared expenses with friends and keep track of who owes whom.
 
-## 🚀 Live Demo
+## 🔗 Project Links
 
-[View Eat-n-Split](https://eat-n-split-chi-ten.vercel.app)
+- **Live Demo:** [Eat-n-Split](https://eat-n-split-chi-ten.vercel.app)
+- **GitHub Repository:** [View Source Code](https://github.com/Sondos-Amr/react-course-projects-)
+- **Project Directory:** `04-eat-n-split`
 
 ## 📌 Overview
 
@@ -54,13 +56,13 @@ This project provided practical experience with:
 1. Clone the repository:
 
    ```bash
-   git clone YOUR_GITHUB_REPOSITORY_URL
+   git clone https://github.com/Sondos-Amr/react-course-projects-.git
    ```
 
 2. Navigate to the project directory:
 
    ```bash
-   cd react-course-projects/04-eat-n-split
+   cd react-course-projects-/04-eat-n-split
    ```
 
 3. Install dependencies:
