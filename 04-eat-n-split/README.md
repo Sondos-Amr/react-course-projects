@@ -1,70 +1,92 @@
-# Getting Started with Create React App
+# Eat-n-Split 💸
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based expense-splitting application that helps users manage shared expenses with friends and keep track of who owes whom.
 
-## Available Scripts
+## 🚀 Live Demo
 
-In the project directory, you can run:
+[View Eat-n-Split](https://eat-n-split-chi-ten.vercel.app)
 
-### `npm start`
+## 📌 Overview
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Eat-n-Split makes splitting bills between friends simple and straightforward.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Users can add friends, select a friend, enter bill details, choose who paid, and automatically update the balance to keep track of shared expenses.
 
-### `npm test`
+## ✨ Features
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Add Friends:** Add new friends with their names and profile images.
+- **Select a Friend:** Choose a friend to split a bill with.
+- **Split Bills:** Enter the total bill amount and the amount paid by the user.
+- **Choose Who Paid:** Select whether the user or the friend paid the bill.
+- **Automatic Balance Updates:** Calculate and update balances based on the selected payer.
+- **Interactive UI:** Open and close forms and display updated information dynamically.
 
-### `npm run build`
+## 🛠️ Technologies Used
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- React
+- JavaScript (ES6+)
+- CSS3
+- Create React App
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🧠 React Concepts Applied
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+This project provided practical experience with:
 
-### `npm run eject`
+- **Functional Components:** Building the UI using reusable React components.
+- **useState Hook:** Managing application state and user interactions.
+- **Props:** Passing data and event handlers between components.
+- **Lifting State Up:** Sharing state between components through a common parent.
+- **Controlled Components:** Managing form inputs using React state.
+- **Event Handling:** Handling user interactions and form submissions.
+- **Conditional Rendering:** Displaying forms and UI elements based on application state.
+- **Immutable State Updates:** Updating friends' data and balances without directly mutating state.
+- **Array Methods:** Using `map()` to update specific friends in the list.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## ⚙️ Getting Started
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Prerequisites
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- Node.js
+- npm
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Installation
 
-## Learn More
+1. Clone the repository:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+   ```bash
+   git clone YOUR_GITHUB_REPOSITORY_URL
+   ```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+2. Navigate to the project directory:
 
-### Code Splitting
+   ```bash
+   cd react-course-projects/04-eat-n-split
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+3. Install dependencies:
 
-### Analyzing the Bundle Size
+   ```bash
+   npm install
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+4. Start the development server:
 
-### Making a Progressive Web App
+   ```bash
+   npm start
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+5. Open your browser at:
 
-### Advanced Configuration
+   ```text
+   http://localhost:3000
+   ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 📚 What I Learned
 
-### Deployment
+Through building this project, I strengthened my understanding of React fundamentals, especially state management, component communication, controlled forms, and updating data based on user interactions.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+I also gained practical experience in breaking down a user interface into reusable components and managing data flow across a React application.
 
-### `npm run build` fails to minify
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Built with React.**
