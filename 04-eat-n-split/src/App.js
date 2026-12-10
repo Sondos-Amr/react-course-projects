@@ -27,8 +27,17 @@ export default function App() {
   const [selected, setSelected] = useState(null);
 
   function handleSelection(friend) {
-    // setSelected(friend);
     setSelected((cur) => (cur?.id === friend.id ? null : friend));
+  }
+  function handleSplitBill(value) {
+    setDataFriends((friends) =>
+      friends.map((friend) =>
+        friend.id === selected.id
+          ? { ...friend, balance: friend.balance + value }
+          : friend,
+      ),
+    );
+    setSelected(null);
   }
   return (
     <div className="app">
@@ -51,7 +60,9 @@ export default function App() {
           {addFrined ? "Close" : "Add frinds"}
         </Button>
       </div>
-      {selected && <FormSplitBill selected={selected} />}
+      {selected && (
+        <FormSplitBill selected={selected} onSplitBill={handleSplitBill} />
+      )}
     </div>
   );
 }
@@ -109,21 +120,21 @@ function Button({ children, onClick }) {
 
 function FormAddFriend({ dataFriends, setDataFriends, setAddFriend }) {
   const [name, setNameFriend] = useState("");
-  const [img, setFriendImg] = useState("https://i.pravatar.cc/48?u=499476");
+  const [img, setFriendImg] = useState("");
   function handleSubmit(e) {
     e.preventDefault();
 
     if (!name || !img) return;
     const newFriend = {
-      id: crypto.randomUUID,
+      id: crypto.randomUUID(),
       name,
-      img,
+      image: img,
       balance: 0,
     };
     setDataFriends([...dataFriends, newFriend]);
 
     setNameFriend("");
-    setFriendImg("");
+    setFriendImg("https://i.pravatar.cc/48?u=499476");
     setAddFriend(false);
   }
 
@@ -148,14 +159,19 @@ function FormAddFriend({ dataFriends, setDataFriends, setAddFriend }) {
   );
 }
 
-function FormSplitBill({ selected }) {
+function FormSplitBill({ selected, onSplitBill }) {
   const [bill, setBill] = useState("");
   const [paidByUser, setPaidByUser] = useState("");
   const paidByFriend = bill ? bill - paidByUser : "";
   const [whoIsPaying, setWhoIsPaying] = useState("user");
 
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (!bill || !paidByUser) return;
+    onSplitBill(whoIsPaying === "user" ? paidByFriend : -paidByUser);
+  }
   return (
-    <form className="form-split-bill">
+    <form className="form-split-bill" onSubmit={handleSubmit}>
       <h2>Split a bill with {selected.name}</h2>
 
       <label>💰 Bill value</label>
