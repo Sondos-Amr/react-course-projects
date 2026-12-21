@@ -1,21 +1,21 @@
 import { useState } from "react";
 import Btn from "./Btn";
 
-export default function RightMenu({ movies }) {
-  const [isOpen1, setIsOpen1] = useState(true);
+export default function Box({ children }) {
+  const [isOpen, setIsOpen] = useState(true);
   return (
     <div className="box">
       <Btn
-        text={isOpen1 ? "–" : "+"}
+        text={isOpen ? "–" : "+"}
         className="btn-toggle"
-        onClick={() => setIsOpen1((open) => !open)}
+        onClick={() => setIsOpen((open) => !open)}
       />
-      {isOpen1 && <MovieList movies={movies} />}
+      {isOpen && children}
     </div>
   );
 }
 
-function MovieList({ movies }) {
+export function MovieList({ movies }) {
   return (
     <ul className="list">
       {movies?.map((movie) => (

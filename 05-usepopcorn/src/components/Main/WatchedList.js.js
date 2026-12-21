@@ -1,36 +1,4 @@
-import { useState } from "react";
-import Btn from "./Btn";
-export default function LiftMenu({
-  watched,
-  avgImdbRating,
-  avgUserRating,
-  avgRuntime,
-}) {
-  const [isOpen2, setIsOpen2] = useState(true);
-
-  return (
-    <div className="box">
-      <Btn
-        text={isOpen2 ? "–" : "+"}
-        className="btn-toggle"
-        onClick={() => setIsOpen2((open) => !open)}
-      />
-      {isOpen2 && (
-        <>
-          <Summary
-            watched={watched}
-            avgImdbRating={avgImdbRating}
-            avgUserRating={avgUserRating}
-            avgRuntime={avgRuntime}
-          />
-          <MovieList watched={watched} />
-        </>
-      )}
-    </div>
-  );
-}
-
-function Summary({ watched, avgImdbRating, avgUserRating, avgRuntime }) {
+export function Summary({ watched, avgImdbRating, avgUserRating, avgRuntime }) {
   return (
     <div className="summary">
       <h2>Movies you watched</h2>
@@ -56,7 +24,7 @@ function Summary({ watched, avgImdbRating, avgUserRating, avgRuntime }) {
   );
 }
 
-function MovieList({ watched }) {
+export function WatchedMovieList({ watched }) {
   return (
     <ul className="list">
       {watched.map((movie) => (

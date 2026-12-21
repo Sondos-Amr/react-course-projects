@@ -1,8 +1,8 @@
 import { useState } from "react";
 import Navbar, { Logo, Search, Reault } from "./Navbar/Navbar";
 import Main from "./Main/Main";
-import RightMenu from "./Main/RightMenu";
-import LiftMenu from "./Main/LiftMenu";
+import Box, { MovieList } from "./Main/Box";
+import { Summary, WatchedMovieList } from "./Main/WatchedList";
 
 const tempMovieData = [
   {
@@ -70,18 +70,19 @@ export default function App() {
         <Reault movies={movies} />
       </Navbar>
       <Main>
-        <RightMenu movies={movies} />
-        <LiftMenu
-          watched={watched}
-          avgImdbRating={avgImdbRating}
-          avgUserRating={avgUserRating}
-          avgRuntime={avgRuntime}
-        />
+        <Box>
+          <MovieList movies={movies} />
+        </Box>
+        <Box>
+          <Summary
+            watched={watched}
+            avgImdbRating={avgImdbRating}
+            avgUserRating={avgUserRating}
+            avgRuntime={avgRuntime}
+          />
+          <WatchedMovieList watched={watched} />
+        </Box>
       </Main>
     </>
   );
 }
-
-/* split component */
-
-/* Navbar*/
