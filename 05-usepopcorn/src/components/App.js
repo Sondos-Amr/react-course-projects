@@ -1,6 +1,8 @@
 import { useState } from "react";
-import Navbar from "./Navbar/Navbar";
+import Navbar, { Logo, Search, Reault } from "./Navbar/Navbar";
 import Main from "./Main/Main";
+import RightMenu from "./Main/RightMenu";
+import LiftMenu from "./Main/LiftMenu";
 
 const tempMovieData = [
   {
@@ -55,14 +57,27 @@ const average = (arr) =>
 export default function App() {
   const [movies, setMovies] = useState(tempMovieData);
 
+  const [watched, setWatched] = useState(tempWatchedData);
+  const avgImdbRating = average(watched.map((movie) => movie.imdbRating));
+  const avgUserRating = average(watched.map((movie) => movie.userRating));
+  const avgRuntime = average(watched.map((movie) => movie.runtime));
+
   return (
     <>
-      <Navbar movies={movies} />
-      <Main
-        movies={movies}
-        average={average}
-        tempWatchedData={tempWatchedData}
-      />
+      <Navbar>
+        <Logo />
+        <Search />
+        <Reault movies={movies} />
+      </Navbar>
+      <Main>
+        <RightMenu movies={movies} />
+        <LiftMenu
+          watched={watched}
+          avgImdbRating={avgImdbRating}
+          avgUserRating={avgUserRating}
+          avgRuntime={avgRuntime}
+        />
+      </Main>
     </>
   );
 }
