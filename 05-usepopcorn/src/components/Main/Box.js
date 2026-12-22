@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Btn from "./Btn";
 
-export default function Box({ element }) {
+export default function Box({ children }) {
   const [isOpen, setIsOpen] = useState(true);
   return (
     <div className="box">
@@ -10,7 +10,7 @@ export default function Box({ element }) {
         className="btn-toggle"
         onClick={() => setIsOpen((open) => !open)}
       />
-      {isOpen && element}
+      {isOpen && children}
     </div>
   );
 }

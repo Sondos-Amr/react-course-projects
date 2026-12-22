@@ -70,21 +70,19 @@ export default function App() {
         <Reault movies={movies} />
       </Navbar>
       <Main>
-        <Box element={<MovieList movies={movies} />} />
+        <Box>
+          <MovieList movies={movies} />
+        </Box>
 
-        <Box
-          element={
-            <>
-              <Summary
-                watched={watched}
-                avgImdbRating={avgImdbRating}
-                avgUserRating={avgUserRating}
-                avgRuntime={avgRuntime}
-              />
-              <WatchedMovieList watched={watched} />
-            </>
-          }
-        />
+        <Box>
+          <Summary
+            watched={watched}
+            avgImdbRating={avgImdbRating}
+            avgUserRating={avgUserRating}
+            avgRuntime={avgRuntime}
+          />
+          <WatchedMovieList watched={watched} />
+        </Box>
       </Main>
     </>
   );
