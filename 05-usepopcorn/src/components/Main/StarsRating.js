@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const containerStyle = {
   display: "flex",
   alignItems: "center",
@@ -14,14 +16,16 @@ const textStyle = {
 };
 
 export default function StarsRating({ maxRate = 5 }) {
+  const [rating, setRating] = useState(1);
+
   return (
     <div style={containerStyle}>
       <div style={starContainerStyle}>
         {Array.from({ length: maxRate }, (_, i) => (
-          <Stars key={i} />
+          <Stars key={i} onClick={() => setRating(i + 1)} />
         ))}
       </div>
-      <p style={textStyle}>10</p>
+      <p style={textStyle}>{rating || ""}</p>
     </div>
   );
 }
@@ -31,9 +35,9 @@ const starStyle = {
   display: "block",
   cursor: "pointer",
 };
-function Stars({ stars }) {
+function Stars({ stars, onClick }) {
   return (
-    <span role="button" style={starStyle}>
+    <span role="button" style={starStyle} onClick={onClick}>
       {stars}
       <svg
         xmlns="http://www.w3.org/2000/svg"

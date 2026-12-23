@@ -9,7 +9,5 @@ root.render(
   <React.StrictMode>
     {/* <App /> */}
     <StarsRating maxRate={5} />
-    <StarsRating maxRate={10} />
-    <StarsRating maxRate={5} />
   </React.StrictMode>,
 );
